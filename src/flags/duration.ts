@@ -77,11 +77,12 @@ const validate = (input: string, config: DurationFlagConfig): Duration => {
     throw messages.createError('errors.InvalidDuration');
   }
 
-  if (min && max && (parsedInput < min || parsedInput > max)) {
+  // compare against undefined (not truthiness) so that a bound of 0 is enforced
+  if (min !== undefined && max !== undefined && (parsedInput < min || parsedInput > max)) {
     throw messages.createError('errors.DurationBounds', [min, max]);
-  } else if (min && parsedInput < min) {
+  } else if (min !== undefined && parsedInput < min) {
     throw messages.createError('errors.DurationBoundsMin', [min]);
-  } else if (max && parsedInput > max) {
+  } else if (max !== undefined && parsedInput > max) {
     throw messages.createError('errors.DurationBoundsMax', [max]);
   }
 

@@ -18,7 +18,7 @@ import { Parser } from '@oclif/core';
 import { Messages } from '@salesforce/core/messages';
 import { expect } from 'chai';
 import { Duration } from '@salesforce/kit';
-import { durationFlag } from '../../../src/flags/duration.js';
+import { durationFlag, type DurationFlagConfig } from '../../../src/flags/duration.js';
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
 const messages = Messages.loadMessages('@salesforce/sf-plugins-core', 'messages');
@@ -224,6 +224,77 @@ describe('duration flag', () => {
         } catch (err) {
           const error = err as Error;
           expect(error.message).to.include(messages.getMessage('errors.DurationBoundsMax', [max]));
+        }
+      });
+    });
+  });
+
+  describe('zero bounds', () => {
+    const parse = (args: string[], config: DurationFlagConfig & { description: string }) =>
+      Parser.parse(args, { flags: { wait: durationFlag(config) } });
+
+    describe('min: 0', () => {
+      const config = { min: 0, unit: 'minutes', description: 'test' } satisfies DurationFlagConfig & {
+        description: string;
+      };
+      it('accepts 0', async () => {
+        const out = await parse(['--wait=0'], config);
+        expect(out.flags.wait?.quantity).to.equal(0);
+      });
+      it('accepts a positive value', async () => {
+        const out = await parse(['--wait=5'], config);
+        expect(out.flags.wait?.quantity).to.equal(5);
+      });
+      it('rejects a negative value with DurationBoundsMin', async () => {
+        try {
+          const out = await parse(['--wait=-5'], config);
+          throw new Error(`Should have thrown an error ${JSON.stringify(out)}`);
+        } catch (err) {
+          expect((err as Error).message).to.include(messages.getMessage('errors.DurationBoundsMin', [0]));
+        }
+      });
+    });
+
+    describe('min: 0 and max: 10', () => {
+      const config = { min: 0, max: 10, unit: 'minutes', description: 'test' } satisfies DurationFlagConfig & {
+        description: string;
+      };
+      it('accepts the bounds', async () => {
+        expect((await parse(['--wait=0'], config)).flags.wait?.quantity).to.equal(0);
+        expect((await parse(['--wait=10'], config)).flags.wait?.quantity).to.equal(10);
+      });
+      it('rejects a negative value with DurationBounds', async () => {
+        try {
+          const out = await parse(['--wait=-5'], config);
+          throw new Error(`Should have thrown an error ${JSON.stringify(out)}`);
+        } catch (err) {
+          expect((err as Error).message).to.include(messages.getMessage('errors.DurationBounds', [0, 10]));
+        }
+      });
+      it('rejects a value above max with DurationBounds', async () => {
+        try {
+          const out = await parse(['--wait=15'], config);
+          throw new Error(`Should have thrown an error ${JSON.stringify(out)}`);
+        } catch (err) {
+          expect((err as Error).message).to.include(messages.getMessage('errors.DurationBounds', [0, 10]));
+        }
+      });
+    });
+
+    describe('max: 0', () => {
+      const config = { max: 0, unit: 'minutes', description: 'test' } satisfies DurationFlagConfig & {
+        description: string;
+      };
+      it('accepts 0 and negative values', async () => {
+        expect((await parse(['--wait=0'], config)).flags.wait?.quantity).to.equal(0);
+        expect((await parse(['--wait=-5'], config)).flags.wait?.quantity).to.equal(-5);
+      });
+      it('rejects a positive value with DurationBoundsMax', async () => {
+        try {
+          const out = await parse(['--wait=5'], config);
+          throw new Error(`Should have thrown an error ${JSON.stringify(out)}`);
+        } catch (err) {
+          expect((err as Error).message).to.include(messages.getMessage('errors.DurationBoundsMax', [0]));
         }
       });
     });
