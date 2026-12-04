@@ -1,3 +1,12 @@
+## [13.0.10](https://github.com/salesforcecli/sf-plugins-core/compare/13.0.9...13.0.10) (2026-12-04)
+
+
+### Bug Fixes
+
+* enforce min/max bounds of 0 in duration flag ([c3156e4](https://github.com/salesforcecli/sf-plugins-core/commit/c3156e46f3355d833963334e0375390ee44fd50b))
+
+
+
 ## [13.0.9](https://github.com/salesforcecli/sf-plugins-core/compare/13.0.8...13.0.9) (2026-11-07)
 
 
