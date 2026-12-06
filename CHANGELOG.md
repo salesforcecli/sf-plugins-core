@@ -1,3 +1,12 @@
+## [13.0.11](https://github.com/salesforcecli/sf-plugins-core/compare/13.0.10...13.0.11) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps:** bump cross-spawn from 7.0.6 to 7.1.2 ([bb678b4](https://github.com/salesforcecli/sf-plugins-core/commit/bb678b4ce8e86a2b49c615f87a2f0bc461bcb7c0))
+
+
+
 ## [13.0.10](https://github.com/salesforcecli/sf-plugins-core/compare/13.0.9...13.0.10) (2026-12-04)
 
 
