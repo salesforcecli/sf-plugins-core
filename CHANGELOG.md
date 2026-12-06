@@ -1,3 +1,12 @@
+## [13.0.14](https://github.com/salesforcecli/sf-plugins-core/compare/13.0.13...13.0.14) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps:** bump brace-expansion from 1.1.11 to 1.1.22 ([0b53bb6](https://github.com/salesforcecli/sf-plugins-core/commit/0b53bb6297e9ca10a03eb1f4ca8c96c2fb0c651a))
+
+
+
 ## [13.0.13](https://github.com/salesforcecli/sf-plugins-core/compare/13.0.12...13.0.13) (2026-12-06)
 
 
