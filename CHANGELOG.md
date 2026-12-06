@@ -1,3 +1,12 @@
+## [13.0.13](https://github.com/salesforcecli/sf-plugins-core/compare/13.0.12...13.0.13) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps:** bump js-yaml from 3.14.1 to 3.15.2 ([8813596](https://github.com/salesforcecli/sf-plugins-core/commit/8813596d764ed56f164976b6cb63c2f48e35aa28))
+
+
+
 ## [13.0.12](https://github.com/salesforcecli/sf-plugins-core/compare/13.0.11...13.0.12) (2026-12-06)
 
 
