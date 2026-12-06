@@ -1,3 +1,12 @@
+## [13.0.12](https://github.com/salesforcecli/sf-plugins-core/compare/13.0.11...13.0.12) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps:** bump ws from 8.21.0 to 8.23.1 ([a3a66e9](https://github.com/salesforcecli/sf-plugins-core/commit/a3a66e96d9fb3032953ff411ae8fcd033f0a9395))
+
+
+
 ## [13.0.11](https://github.com/salesforcecli/sf-plugins-core/compare/13.0.10...13.0.11) (2026-12-06)
 
 
