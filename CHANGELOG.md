@@ -1,3 +1,12 @@
+## [13.0.15](https://github.com/salesforcecli/sf-plugins-core/compare/13.0.14...13.0.15) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** bump semver from 5.7.2 to 5.7.3 ([728b715](https://github.com/salesforcecli/sf-plugins-core/commit/728b715acbaf060b4e29894a1182068058430578))
+
+
+
 ## [13.0.14](https://github.com/salesforcecli/sf-plugins-core/compare/13.0.13...13.0.14) (2026-12-06)
 
 
